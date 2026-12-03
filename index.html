@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="An educational lost-person behaviour and search planning simulator.">
+  <title>The Missing Person Simulator</title>
+  <link rel="preconnect" href="https://unpkg.com">
+  <link rel="preconnect" href="https://tile.openstreetmap.org">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <section id="welcome" class="screen hero-screen">
+      <video class="hero-video" autoplay muted loop playsinline poster="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2200&q=85">
+        <source src="https://commons.wikimedia.org/wiki/Special:Redirect/file/Scottish_highlands_drone_footage.webm" type="video/webm">
+      </video>
+      <div class="hero-shade"></div>
+      <div class="contour-overlay"></div>
+      <header class="topbar">
+        <div class="brand-mark">MPS <span>FIELD STUDIES</span></div>
+        <div class="topbar-note">SCOTTISH HIGHLANDS · SEARCH &amp; RESCUE</div>
+      </header>
+      <div class="hero-content">
+        <p class="eyebrow light">A LOST-PERSON BEHAVIOUR LEARNING EXPERIENCE</p>
+        <h1>The Missing<br><em>Person</em> Simulator</h1>
+        <p class="hero-copy">A last known point is only the beginning. Explore how a person's behaviour, their circumstances and the landscape can help us consider where they may be found.</p>
+        <button id="begin-button" class="button button-primary">Begin the search <span>↗</span></button>
+      </div>
+      <div class="hero-footer"><span>LEARN · ASSESS · PREDICT</span><span>AN EDUCATIONAL SIMULATION</span></div>
+    </section>
+
+    <section id="briefing" class="screen content-screen hidden">
+      <header class="section-header">
+        <a href="#" class="wordmark" id="home-link">MPS <span>/ FIELD STUDIES</span></a>
+        <span class="step-label">01 / INCIDENT BRIEFING</span>
+      </header>
+      <div class="page-wrap">
+        <div class="section-intro">
+          <p class="eyebrow">INCIDENT FILE · GLENCOE, SCOTLAND</p>
+          <h2>A person is<br><em>overdue.</em></h2>
+          <p class="lead">Review the information available. Consider the person, their intended activity and the surrounding landscape before making your prediction.</p>
+        </div>
+        <div class="briefing-grid">
+          <article class="brief-card">
+            <div class="card-kicker">MISSING PERSON PROFILE</div>
+            <h3>Alex Morgan <span class="age">35</span></h3>
+            <dl class="profile-list">
+              <div><dt>Activity</dt><dd>Solo day hike</dd></div>
+              <div><dt>Experience</dt><dd>Experienced hillwalker</dd></div>
+              <div><dt>Navigation</dt><dd>Usually carries a map and phone</dd></div>
+              <div><dt>Physical condition</dt><dd>Reportedly fit and well</dd></div>
+              <div><dt>Equipment</dt><dd>Daypack, waterproofs, food and water</dd></div>
+            </dl>
+            <div class="notice"><strong>Known circumstances</strong><p>Alex set out alone on a planned day walk. They have not returned and cannot currently be contacted. No confirmed information indicates that they have sustained an injury.</p></div>
+          </article>
+          <article class="brief-card conditions-card">
+            <div class="card-kicker">INCIDENT CONDITIONS</div>
+            <dl class="profile-list">
+              <div><dt>Last known point</dt><dd>Glencoe valley trailhead</dd></div>
+              <div><dt>Last confirmed contact</dt><dd>Early afternoon</dd></div>
+              <div><dt>Weather</dt><dd>Low cloud, intermittent rain</dd></div>
+              <div><dt>Visibility</dt><dd>Variable; reduced on higher ground</dd></div>
+              <div><dt>Route information</dt><dd>Intended route partly known</dd></div>
+            </dl>
+            <div class="notice notice-muted"><strong>Your task</strong><p>Based on this information, where do you think Alex is most likely to be now? There is no single guaranteed answer.</p></div>
+          </article>
+        </div>
+        <div class="map-heading"><div><p class="eyebrow">GEOGRAPHICAL CONTEXT</p><h3>Explore the last known area</h3></div><span class="map-key"><i class="key-lkp"></i> Last known point <i class="key-trail"></i> Trailhead</span></div>
+        <div id="map" class="map"></div>
+        <p class="map-caption">The initial map displays the last known point and example trailhead locations only. Base-map detail is provided by OpenStreetMap contributors. Locations are illustrative and are not verified incident data.</p>
+        <div class="next-row"><p>When you're ready, continue to place your prediction on the map.</p><button id="go-predict" class="button button-primary">Make your prediction <span>→</span></button></div>
+      </div>
+    </section>
+
+    <section id="prediction" class="screen content-screen hidden">
+      <header class="section-header">
+        <a href="#" class="wordmark home-return">MPS <span>/ FIELD STUDIES</span></a>
+        <span class="step-label">02 / YOUR ASSESSMENT</span>
+      </header>
+      <div class="page-wrap">
+        <div class="section-intro compact">
+          <p class="eyebrow">YOUR SEARCH PLAN</p>
+          <h2>Where would<br><em>you look?</em></h2>
+          <p class="lead">Select a location on the map that you think is a plausible place to find Alex. You can move your marker until you're happy with your prediction.</p>
+        </div>
+        <div class="prediction-instructions"><span class="instruction-number">01</span><p><strong>Place your predicted location</strong><br>Click anywhere on the map to add your marker. Drag it to refine your choice.</p></div>
+        <div id="prediction-map" class="map prediction-map"></div>
+        <div class="prediction-controls"><p id="prediction-status">No prediction placed yet.</p><button id="submit-search" class="button button-primary" disabled>Submit search <span>→</span></button></div>
+        <p class="map-caption">This is an educational exercise, not an operational search planning tool. The map and incident locations are illustrative.</p>
+      </div>
+    </section>
+
+    <section id="reveal" class="screen content-screen hidden">
+      <header class="section-header">
+        <a href="#" class="wordmark home-return">MPS <span>/ FIELD STUDIES</span></a>
+        <span class="step-label">03 / RESEARCH REVEAL</span>
+      </header>
+      <div class="page-wrap">
+        <div class="section-intro compact">
+          <p class="eyebrow">YOUR PREDICTION HAS BEEN RECORDED</p>
+          <h2>Look beyond<br><em>the last point.</em></h2>
+          <p class="lead">Your marker is shown alongside an illustrative distance radius. Now explore how lost-person behaviour research can inform a search assessment.</p>
+        </div>
+        <div class="result-grid">
+          <div id="result-map" class="map result-map"></div>
+          <aside class="distance-panel">
+            <p class="eyebrow">YOUR PREDICTION</p>
+            <div class="distance-number" id="distance-number">—</div>
+            <p class="distance-label">straight-line distance from the LKP</p>
+            <div class="distance-divider"></div>
+            <p class="small-label">ILLUSTRATIVE SEARCH RADIUS</p>
+            <div class="radius-number">2 km</div>
+            <p class="small-note">A teaching visual only; not a validated probability boundary or a statistic from the book.</p>
+          </aside>
+        </div>
+        <div class="research-heading"><p class="eyebrow">WHAT DOES THE RESEARCH TELL US?</p><h2>Behaviour leaves<br><em>clues.</em></h2><p class="lead">The following findings are drawn from the hiker chapter of <i>Lost Person Behavior</i>. They describe patterns across recorded incidents, not rules that predict an individual's location.</p></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-number">56%</div><h3>Decision-point errors</h3><p>The book reports that 56% of lost hiker cases involved errors at decision points, such as trail junctions or obscure paths.</p></article>
+          <article class="stat-card"><div class="stat-number">32–48%</div><h3>Found uphill</h3><p>The book reports that 32–48% of hikers were found uphill relative to the initial planning point in the cited data.</p></article>
+          <article class="stat-card"><div class="stat-number">68%</div><h3>Lost scenario</h3><p>The hiker profile describes a lost scenario as accounting for 68% of missing-hiker incidents in its dataset.</p></article>
+        </div>
+        <div class="learning-panel">
+          <p class="eyebrow">THINKING SPATIALLY</p><h3>What might influence the search area?</h3>
+          <div class="learning-columns">
+            <div><strong>Person</strong><p>Experience, navigation skills, fitness, equipment and familiarity with the area may influence movement and decision-making.</p></div>
+            <div><strong>Terrain</strong><p>Trails, junctions, ridgelines, valleys, drainage features, slope and visibility can shape movement and where someone may stop.</p></div>
+            <div><strong>Situation</strong><p>Weather, time of day, injury, fatigue, intended route and the reliability of last-known information all matter.</p></div>
+          </div>
+        </div>
+        <div class="closing-panel"><p class="eyebrow">CONTINUE LEARNING</p><h2>Every search begins<br>with a question.</h2><p>Explore the research behind lost-person behaviour and learn how incident data, geography and professional judgement are brought together in search planning.</p><a class="text-link" href="https://www.amazon.co.uk/dp/1455927422" target="_blank" rel="noopener">Explore Lost Person Behavior ↗</a><button id="restart" class="button button-outline">Try another assessment</button></div>
+        <p class="disclaimer">EDUCATIONAL SIMULATION ONLY. This website does not provide operational search guidance. Real search and rescue decisions must be made by trained professionals using verified incident information, appropriate models and local knowledge. Statistics shown here should be checked against the user's edition of the source book before academic publication.</p>
+      </div>
+    </section>
+  </main>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
