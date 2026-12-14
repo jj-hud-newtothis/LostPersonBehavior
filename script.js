@@ -7,13 +7,35 @@ const lkp = [56.6675, -5.0452];
 const trailheadSearchRadius = 5000;
 const exampleRadiusMetres = 2000; // illustrative teaching graphic only
 
-function showScreen(id){
-  screens.forEach(screen => document.getElementById(screen).classList.toggle("hidden", screen !== id));
+
+function showScreen(id, addHistory = true){
+  screens.forEach(screen =>
+    document.getElementById(screen).classList.toggle("hidden", screen !== id)
+  );
+
+  if(addHistory){
+    history.pushState({screen:id}, "", "#" + id);
+  }
+
   window.scrollTo({top:0,behavior:"smooth"});
-  if(id==="briefing" && briefingMap) setTimeout(()=>briefingMap.invalidateSize(),100);
-  if(id==="prediction" && predictionMap) setTimeout(()=>predictionMap.invalidateSize(),100);
-  if(id==="reveal" && resultMap) setTimeout(()=>resultMap.invalidateSize(),100);
+
+  if(id==="briefing" && briefingMap)
+    setTimeout(()=>briefingMap.invalidateSize(),100);
+
+  if(id==="prediction" && predictionMap)
+    setTimeout(()=>predictionMap.invalidateSize(),100);
+
+  if(id==="reveal" && resultMap)
+    setTimeout(()=>resultMap.invalidateSize(),100);
 }
+
+history.replaceState({screen:"welcome"}, "", "#welcome");
+
+window.addEventListener("popstate", event => {
+  const id = event.state?.screen || "welcome";
+  showScreen(id, false);
+});
+
 function icon(className){return L.divIcon({className:"",html:`<div class="${className}"></div>`,iconSize:[18,18],iconAnchor:[9,9]});}
 function baseMap(elementId){
   const map=L.map(elementId,{scrollWheelZoom:true}).setView(lkp,13);
@@ -114,7 +136,17 @@ if(heroVideo){
   heroVideo.play().catch(()=>{});
 }
 
-document.getElementById("begin-button").addEventListener("click",()=>{showScreen("briefing");initBriefingMap();});
+document.getElementById("begin-button").addEventListener(document.getElementById("back-welcome").addEventListener("click",()=>{
+  showScreen("welcome");
+});
+
+document.getElementById("back-briefing").addEventListener("click",()=>{
+  showScreen("briefing");
+});
+
+document.getElementById("back-prediction").addEventListener("click",()=>{
+  showScreen("prediction");
+});"click",()=>{showScreen("briefing");initBriefingMap();});
 document.getElementById("home-link").addEventListener("click",e=>{e.preventDefault();showScreen("welcome");});
 document.querySelectorAll(".home-return").forEach(a=>a.addEventListener("click",e=>{e.preventDefault();showScreen("welcome");}));
 document.getElementById("go-predict").addEventListener("click",()=>{showScreen("prediction");initPredictionMap();});
