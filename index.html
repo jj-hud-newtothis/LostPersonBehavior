@@ -72,7 +72,11 @@
         <div id="map" class="map"></div>
         <p id="trailhead-data-note" class="map-caption" aria-live="polite">Loading OpenStreetMap trailhead data…</p>
         <p class="map-caption">The map displays the last known point and trailhead locations tagged in OpenStreetMap within the surrounding search area. OpenStreetMap data may be incomplete: this is not a verified or exhaustive list of access points. No other custom points are added. © OpenStreetMap contributors.</p>
-        <div class="next-row"><p>When you're ready, continue to place your prediction on the map.</p><button id="go-predict" class="button button-primary">Make your prediction <span>→</span></button></div>
+        <div class="next-row">
+          <button id="back-welcome" class="button button-outline">← Back</button>
+          <p>When you're ready, continue to place your prediction on the map.</p>
+          <button id="go-predict" class="button button-primary">Make your prediction <span>→</span></button>
+        </div>
       </div>
     </section>
 
@@ -89,7 +93,11 @@
         </div>
         <div class="prediction-instructions"><span class="instruction-number">01</span><p><strong>Place your predicted location</strong><br>Click anywhere on the map to add your marker. Drag it to refine your choice.</p></div>
         <div id="prediction-map" class="map prediction-map"></div>
-        <div class="prediction-controls"><p id="prediction-status">No prediction placed yet.</p><button id="submit-search" class="button button-primary" disabled>Submit search <span>→</span></button></div>
+        <div class="prediction-controls">
+          <button id="back-briefing" class="button button-outline">← Back to briefing</button>
+          <p id="prediction-status">No prediction placed yet.</p>
+          <button id="submit-search" class="button button-primary" disabled>Submit search <span>→</span></button>
+</div>
         <p class="map-caption">This is an educational exercise, not an operational search planning tool. The map and incident locations are illustrative.</p>
       </div>
     </section>
@@ -104,6 +112,9 @@
           <p class="eyebrow">YOUR PREDICTION HAS BEEN RECORDED</p>
           <h2>Look beyond<br><em>the last point.</em></h2>
           <p class="lead">Your marker is shown alongside an illustrative distance radius. Now explore how lost-person behaviour research can inform a search assessment.</p>
+        </div>
+        <div class="next-row">
+          <button id="back-prediction" class="button button-outline">← Back to prediction</button>
         </div>
         <div class="result-grid">
           <div id="result-map" class="map result-map"></div>
