@@ -1,0 +1,5 @@
+Download the Florian Delée MP4 from:
+https://www.pexels.com/video/drone-view-of-solitary-hiker-on-foggy-mountain-35674146/
+
+Save it in this folder as exactly: hero-video.mp4
+The final path must be assets/hero-video.mp4. Then upload this entire assets folder to the root of your GitHub repository.
